@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Readiness 2026: First Bridge</title>
+    <style>
+        /* --- RESET & BASE VARIABLES --- */
+        :root {
+            --bg-color: #0a0a0a;
+            --card-bg: #1E1E1E;
+            --text-main: #E0E0E0;
+            --text-muted: #B0B0B0;
+            --primary-blue: #4589ff;
+            --accent-cyan: #00E5FF;
+            --accent-purple: #a56eff; 
+            --accent-amber: #f1c21b; 
+            --accent-green: #42be65;
+            --accent-pink: #FF4081;
+            --error: #CF6679;
+            --font-stack: 'Segoe UI', 'Roboto', Helvetica, sans-serif;
+            --card-radius: 12px;
+            --transition-speed: 0.3s;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-stack);
+            line-height: 1.6;
+            overflow: auto; 
+        }
+        
+        body { padding: 2rem; }
+
+        h1, h2, h3 { font-weight: 700; letter-spacing: -0.5px; }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #333;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        .subtitle { font-size: 1.2rem; color: var(--text-muted); font-weight: 400; }
+        .tagline {
+            display: inline-block; margin-top: 15px; padding: 6px 16px;
+            background: rgba(69, 137, 255, 0.1); border: 1px solid var(--primary-blue);
+            border-radius: 20px; font-size: 0.85rem; color: var(--primary-blue); font-weight: 700;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        /* --- GRID LAYOUT --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- CARD STYLES --- */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: var(--card-radius);
+            padding: 2rem;
+            border: 1px solid #333;
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border-color: #555;
+        }
+
+        .card h2 {
+            margin-bottom: 1.2rem; font-size: 1.4rem;
+            border-bottom: 1px solid #444; padding-bottom: 0.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+
+        /* WAVE STYLES */
+        .wave-label {
+            font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px;
+            color: var(--text-muted); margin-bottom: 10px; display: block; font-weight: 700;
+        }
+
+        .module-item {
+            background: #252525;
+            border-left: 3px solid #555;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .module-item h4 { color: #fff; margin-bottom: 4px; font-size: 1rem; }
+        .module-item p { font-size: 0.85rem; color: #aaa; line-height: 1.4; margin: 0; }
+        
+        .mod-tag {
+            font-size: 0.65rem; text-transform: uppercase; font-weight: bold;
+            padding: 2px 6px; border-radius: 4px; margin-left: 8px; float: right;
+        }
+
+        .wave-1-border { border-left-color: var(--primary-blue); }
+        .wave-2-border { border-left-color: var(--accent-amber); }
+        .wave-3-border { border-left-color: var(--accent-purple); }
+        
+        .status-done { background: rgba(66, 190, 101, 0.2); color: var(--accent-green); }
+        .status-next { background: rgba(241, 194, 27, 0.2); color: var(--accent-amber); }
+        .status-locked { background: rgba(255, 255, 255, 0.1); color: #777; }
+
+        /* TERM & VIDEO STYLES */
+        .term { 
+            margin-bottom: 1.5rem; 
+            padding-bottom: 1.5rem;
+            border-bottom: 1px dashed #333;
+        }
+        .term:last-child { border-bottom: none; }
+        
+        .term-title { color: var(--primary-blue); font-weight: bold; display: block; margin-bottom: 0.4rem; font-size: 1.1rem;}
+        
+        .video-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: #2a2a2a; color: var(--accent-cyan);
+            padding: 6px 12px; border-radius: 4px;
+            text-decoration: none; font-size: 0.85rem; font-weight: 600;
+            margin-top: 8px; transition: background 0.2s;
+            border: 1px solid #444;
+        }
+        .video-btn:hover { background: #333; color: #fff; border-color: var(--accent-cyan); }
+
+        /* TECHNIQUE TABLE */
+        .technique-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 1rem; }
+        .technique-table th { text-align: left; padding: 10px; border-bottom: 2px solid #444; font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); }
+        .technique-table td { padding: 12px 10px; border-bottom: 1px solid #333; vertical-align: top; color: #ccc; }
+        
+        .tech-name { color: var(--accent-amber); font-weight: bold; display: block; margin-bottom: 5px; }
+        .bad-prompt { color: var(--error); display: block; margin-bottom: 5px; font-size: 0.85rem; opacity: 0.8; }
+        .good-prompt { color: var(--accent-green); display: block; font-family: monospace; background: rgba(66, 190, 101, 0.05); padding: 8px; border-radius: 4px; border: 1px solid rgba(66, 190, 101, 0.2); }
+
+        /* GOVERNANCE */
+        ul.dos-donts { list-style: none; }
+        ul.dos-donts li { margin-bottom: 0.8rem; padding-left: 1.8rem; position: relative; }
+        .do::before { content: '✓'; color: var(--accent-green); position: absolute; left: 0; font-weight: bold; font-size: 1.2rem; }
+        .dont::before { content: '✕'; color: var(--error); position: absolute; left: 0; font-weight: bold; font-size: 1.2rem; }
+        .important-rule { font-weight: bold; color: var(--accent-amber); }
+
+        /* QUIZ */
+        .quiz-container { margin-top: 1.5rem; }
+        .question { margin-bottom: 1.5rem; border-bottom: 1px solid #333; padding-bottom: 1rem; }
+        .question p { font-weight: 600; margin-bottom: 0.8rem; color: #fff; font-size: 1.1rem; }
+        .options label { display: block; margin-bottom: 0.5rem; cursor: pointer; padding: 0.8rem; border-radius: 6px; transition: background 0.2s; background: #2a2a2a; border: 1px solid transparent; }
+        .options label:hover { background: #333; border-color: #555; }
+        input[type="radio"] { margin-right: 12px; accent-color: var(--primary-blue); transform: scale(1.2); }
+        
+        button#submit-quiz {
+            background: linear-gradient(90deg, var(--primary-blue), var(--accent-purple));
+            color: #fff; font-weight: bold; border: none; padding: 1rem 2rem;
+            border-radius: 8px; cursor: pointer; font-size: 1rem; width: 100%; transition: opacity 0.3s, transform 0.2s;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        button#submit-quiz:hover { opacity: 0.9; transform: scale(1.01); }
+        #quiz-result { margin-top: 1.5rem; text-align: center; font-weight: bold; min-height: 1.5rem; font-size: 1.1rem; }
+
+        /* ANIMATION */
+        .balloon {
+            position: fixed; width: 30px; height: 40px; border-radius: 50%;
+            top: -10vh; z-index: 9999; opacity: 0.9; box-shadow: inset -5px -5px 10px rgba(0,0,0,0.2);
+        }
+        .balloon::after {
+            content: ''; position: absolute; bottom: -15px; left: 50%;
+            transform: translateX(-50%); width: 1px; height: 15px; background: rgba(255,255,255, 0.6);
+        }
+        @keyframes balloon-fall {
+            0% { top: -10vh; transform: translateX(0) rotate(0deg); }
+            100% { top: 110vh; transform: translateX(0) rotate(0deg); }
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            .grid-container { grid-template-columns: 1fr; }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <h1>AI Readiness 2026</h1>
+        <div class="subtitle">Bridge 1: The Foundation</div>
+        <div class="tagline">Created by Monika Stoiber</div>
+    </header>
+
+    <main class="grid-container">
+        
+        <section class="card" style="grid-column: 1 / -1; border-color: #444;">
+            <h2 style="color: #fff;">Your Learning Journey</h2>
+            <p style="margin-bottom: 1.5rem; color: #aaa;">This framework transitions you from "Legacy Excel User" to "Hybrid AI Orchestrator."</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                
+                <div>
+                    <span class="wave-label" style="color: var(--primary-blue);">❄️ Wave 1: The Foundation</span>
+                    <div class="module-item wave-1-border">
+                        <h4>Phase 1: Governance & Awareness <span class="mod-tag status-done">Done</span></h4>
+                        <p>Traffic Light protocols & Data Safety.</p>
+                    </div>
+                    <div class="module-item wave-1-border">
+                        <h4>Bridge 1: Readiness Cheat Sheet <span class="mod-tag status-done">Active</span></h4>
+                        <p>The "Junior Intern" Mindset & Key Terms.</p>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="wave-label" style="color: var(--accent-amber);">🌱 Wave 2: Engineering Suite</span>
+                    <div class="module-item wave-2-border">
+                        <h4>Phase 2: Prompt Engineering <span class="mod-tag status-next">Next</span></h4>
+                        <p>GCSE Framework (Goal, Context, Source, Expectations).</p>
+                    </div>
+                    <div class="module-item wave-2-border" style="border-style: dashed;">
+                        <h4>Bridge 2: Excel Logic to AI <span class="mod-tag status-next">New</span></h4>
+                        <p>Mapping VLOOKUP & TRIM to AI prompts.</p>
+                    </div>
+                    <div class="module-item wave-2-border">
+                        <h4>Phase 3: Chain Engineering <span class="mod-tag status-next">Next</span></h4>
+                        <p>Complex 3-step prompt workflows.</p>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="wave-label" style="color: var(--accent-purple);">🍂 Wave 3: Expert Capstone</span>
+                    <div class="module-item wave-3-border">
+                        <h4>Phase 4: Hybrid Mastery <span class="mod-tag status-locked">Locked</span></h4>
+                        <p>Scout (Copilot) vs. Vault (IBM) Simulator.</p>
+                    </div>
+                    <div class="module-item wave-3-border">
+                        <h4>Phase 5: Expert Theory <span class="mod-tag status-locked">Locked</span></h4>
+                        <p>Temperature, Probability & Bias Filtering.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="card" style="border-top: 4px solid var(--primary-blue);">
+            <h2 style="color: var(--primary-blue);">01. Core Fluency & Videos</h2>
+            
+            <div class="term">
+                <span class="term-title">LLM (Large Language Model)</span>
+                A probabilistic engine, not a database. It predicts the next likely word based on training data patterns.
+                <br>
+                <a href="https://www.youtube.com/watch?v=LPZh9BOjkQs&vl=en" class="video-btn" target="_blank">
+                    <i class="fas fa-play"></i> Watch: LLMs explained briefly
+                </a>
+            </div>
+
+            <div class="term">
+                <span class="term-title">Mental Model: The Junior Analyst</span>
+                Treat AI not as an oracle, but as a bright but inexperienced <strong>Junior Analyst</strong>. They work fast, but need clear context and review.
+                <br>
+                <a href="https://www.youtube.com/watch?v=wuqmJHgSQDc" class="video-btn" target="_blank">
+                    <i class="fas fa-play"></i> Watch: AI Delegation Framework: Treat AI agent as an intern.
+                </a>
+            </div>
+
+            <div class="term">
+                <span class="term-title">Hallucination</span>
+                When AI confidently generates false information. <em>Rule:</em> Always verify citations against official sources.
+                <br>
+                <a href="https://www.youtube.com/watch?v=xaEgbDa1KSI" class="video-btn" target="_blank">
+                    <i class="fas fa-play"></i> Watch: Hallucination - Simply Explained
+                </a>
+            </div>
+            
+            <div class="term">
+                <span class="term-title">Context Window</span>
+                The limit of how much text (history) the AI can remember in one session. Exceeding this makes the AI "forget" previous instructions.
+                <br>
+                <a href="https://www.youtube.com/watch?v=O4SourCAu54" class="video-btn" target="_blank">
+                    <i class="fas fa-play"></i> Watch: What is a Context Window in AI and Why Does It Matter?
+                </a>
+            </div>
+        </section>
+
+        <section class="card" style="grid-column: 1 / -1; border-top: 4px solid var(--accent-amber);">
+            <h2 style="color: var(--accent-amber);">02. Preview: Engineering Tactics</h2>
+            <p style="margin-bottom: 1rem; color: var(--text-muted);">In <strong>Wave 2</strong>, you will move from "Chatting" to "Engineering." Here is a sneak peek:</p>
+            
+            <table class="technique-table">
+                <thead>
+                    <tr>
+                        <th style="width: 30%;">Technique</th>
+                        <th style="width: 70%;">The Upgrade</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <span class="tech-name">Zero-Shot vs. Few-Shot</span>
+                            <small style="color:#888;">Providing examples vs. asking blindly</small>
+                        </td>
+                        <td>
+                            <span class="bad-prompt">DON'T (Zero-Shot): "Draft a memo." (Generic)</span>
+                            <span class="good-prompt">DO (Few-Shot): "Draft a memo. Here are 3 examples of our specific tone and formatting to follow..."</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="tech-name">Role Prompting</span>
+                            <small style="color:#888;">Assigning a specific persona</small>
+                        </td>
+                        <td>
+                            <span class="bad-prompt">DON'T: "How do I fix this error?"</span>
+                            <span class="good-prompt">DO: "Act as a Senior IT Consultant. Provide a troubleshooting guide for this error..."</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="tech-name">Chain of Thought</span>
+                            <small style="color:#888;">Forcing logical steps</small>
+                        </td>
+                        <td>
+                            <span class="bad-prompt">DON'T: "What is the answer?" (Risk of guessing)</span>
+                            <span class="good-prompt">DO: "Think step-by-step. Outline your logic first, then provide the final answer."</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="card" style="border-top: 4px solid var(--accent-green);">
+            <h2 style="color: var(--accent-green);">03. Governance Rules you should already know</h2>
+            <ul class="dos-donts">
+                <li class="dont"><strong>Public AI:</strong> Never input business data into public ChatGPT or unapproved tools.</li>
+                <li class="do"><strong>The "Intern" Mindset:</strong> <span class="important-rule">Crucial:</span> Treat AI output like a draft from a first-year intern. <em>You</em> are the expert who must check the work.</li>
+                <li class="do"><strong>Microsoft Copilot:</strong> Approved for Internal Data (Safe for general tasks).</li>
+                <li class="do"><strong>IBM Consulting Advantage:</strong> The "Vault" for secure client strategy.</li>
+                <li class="do"><strong>Sanitization:</strong> Remove PII (Names/SSNs) before prompting if unsure.</li>
+            </ul>
+        </section>
+
+        <section class="card" style="grid-column: 1 / -1; border-color: var(--primary-blue);">
+            <h2 style="color: var(--text-main);">Readiness Check</h2>
+            <p>Prove you are ready for <strong>Wave 2</strong> to unlock the celebration!</p>
+            
+            <form id="quiz-form" class="quiz-container">
+                <div class="question">
+                    <p>1. How should you treat AI output?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q1" value="wrong"> As absolute truth.</label>
+                        <label><input type="radio" name="q1" value="correct"> As a draft from an intern that requires checking.</label>
+                        <label><input type="radio" name="q1" value="wrong"> As a final product ready for the client.</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p>2. What is the key to "Few-Shot" prompting?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q2" value="correct"> Providing examples for the AI to follow.</label>
+                        <label><input type="radio" name="q2" value="wrong"> Asking the question as few times as possible.</label>
+                        <label><input type="radio" name="q2" value="wrong"> Using a specific persona.</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p>3. Which tool is the "Vault" for secure client strategy?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q3" value="wrong"> Public ChatGPT</label>
+                        <label><input type="radio" name="q3" value="correct"> IBM Consulting Advantage</label>
+                        <label><input type="radio" name="q3" value="wrong"> Microsoft Copilot</label>
+                    </div>
+                </div>
+
+                <button type="button" id="submit-quiz">Submit Readiness Check</button>
+                <div id="quiz-result"></div>
+            </form>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const submitBtn = document.getElementById('submit-quiz');
+            const resultDiv = document.getElementById('quiz-result');
+            
+            submitBtn.addEventListener('click', () => {
+                const q1 = document.querySelector('input[name="q1"]:checked');
+                const q2 = document.querySelector('input[name="q2"]:checked');
+                const q3 = document.querySelector('input[name="q3"]:checked');
+
+                if (!q1 || !q2 || !q3) {
+                    resultDiv.style.color = 'var(--error)';
+                    resultDiv.textContent = "Please answer all questions.";
+                    return;
+                }
+
+                if (q1.value === 'correct' && q2.value === 'correct' && q3.value === 'correct') {
+                    resultDiv.style.color = 'var(--accent-green)';
+                    resultDiv.textContent = "Excellent! You are officially ready for Wave 2.";
+                    triggerCelebration();
+                } else {
+                    resultDiv.style.color = 'var(--error)';
+                    resultDiv.textContent = "Incorrect. Remember the 'Intern' rule and check your definitions.";
+                }
+            });
+        });
+
+        function triggerCelebration() {
+            const colors = ['#4589ff', '#f1c21b', '#42be65', '#a56eff', '#00E5FF'];
+            const totalBalloons = 40; 
+
+            for (let i = 0; i < totalBalloons; i++) {
+                const balloon = document.createElement('div');
+                balloon.classList.add('balloon');
+                
+                const bg = colors[Math.floor(Math.random() * colors.length)];
+                const left = Math.random() * 100 + 'vw';
+                
+                const animDuration = Math.random() * 3 + 4 + 's'; 
+                const animDelay = Math.random() * 2 + 's';
+                
+                balloon.style.backgroundColor = bg;
+                balloon.style.left = left;
+                balloon.style.animation = `balloon-fall ${animDuration} linear ${animDelay} forwards`;
+                
+                document.body.appendChild(balloon);
+                setTimeout(() => balloon.remove(), 8000); 
+            }
+        }
+    </script>
+</body>
+</html>
